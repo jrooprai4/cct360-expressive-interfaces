@@ -1,3 +1,13 @@
-p {
-    color: blue;
+/* main scene */
+#main {
+    background-image: url(../images/corkboard.jpg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    width: 100%;
+    min-height: 100vh;
+}
+
+body {
+    margin: 0;
 }
