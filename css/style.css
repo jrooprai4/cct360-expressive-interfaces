@@ -15,13 +15,26 @@ body {
 
 /* hidden by default */
 .hidden {
-    display: none;
+    display: none !important;  /* highest priority */
 }
 
 #weird-note, #doodles {
-    width: 10%;
+    width: 100%;
+    height: auto;
+    display: block;
+}
 
-    position: fixed;
+#red-push-pin {
+    position: absolute;  /* locks onto closest parent (note-container) */
+    width: 15%;
+    top: 5%;
+    left: 70%;
+    z-index: 2;
+}
+
+#note-container {
+    position: absolute;  /* locks onto closest parent (main) */
+    width: 10%;
     top: 75%;
     left: 85%;
 }
