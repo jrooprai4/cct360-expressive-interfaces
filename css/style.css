@@ -49,20 +49,55 @@ body {
     font-size: 0.9rem;
 }
 
-#welcome-btn {
+#welcome-btn, #clear {
     font-family:'Segoe Print', sans-serif;
     background-color: white;
     border: 2px solid rgb(25, 25, 25);
     border-radius: 10px;
 }
 
-#welcome-btn:hover {
+#welcome-btn:hover, #clear:hover {
     background-color: #f0f0f0;
+    cursor: pointer;
 }
 
 /* hidden by default */
 .hidden {
     display: none !important;  /* highest priority */
+}
+
+/* whiteboard stuff */
+#whiteboard-container {
+    position: absolute;
+    width: 30%;
+    height: 40%;
+    top: 5%;
+    left: 65%;
+
+    background: white;
+    border: 5px solid #3b3b3b;
+    border-radius: 20px;
+
+    box-shadow: 2px 1px 10px 4px #0009;
+
+    display: flex;
+    flex-direction: column;
+}
+
+#whiteboard {
+    display: block;
+    width: 100%;
+    flex: 1;
+    cursor: crosshair;
+    touch-action: none;
+}
+
+#whiteboard-tools {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 8px;
+    border-top: 2px solid #3b3b3b;
 }
 
 #weird-note, #doodles {

@@ -11,6 +11,59 @@ welcomeBtn.addEventListener("click", () => {
 
 // -----------------------------------------------------------------------------------------------------------------------
 
+// whiteboard functionality
+
+const canvas = document.getElementById("whiteboard");
+const ctx = canvas.getContext("2d");
+
+// getting canvas dimensions
+function resizeCanvas() {
+    const rect = canvas.getBoundingClientRect();
+    canvas.width = rect.width;
+    canvas.height = rect.height;
+}
+resizeCanvas();
+
+// drawing
+let drawing = false;
+ctx.strokeStyle = "rgb(32, 111, 238)";
+ctx.lineWidth = 3;
+ctx.lineCap = "round";
+
+// when pointer is active
+canvas.addEventListener("pointerdown", (e) => {
+    drawing = true;
+    ctx.beginPath();
+    ctx.moveTo(e.offsetX, e.offsetY);
+});
+
+// when pointer is moved while active -> draw
+canvas.addEventListener("pointermove", (e) => {
+    // if not drawing, do nothing
+    if (!drawing) return;
+
+    ctx.lineTo(e.offsetX, e.offsetY);
+    ctx.stroke();
+});
+
+// when pointer is released
+canvas.addEventListener("pointerup", () => {
+    drawing = false;
+});
+
+// when pointer is canceled (user leaves)
+canvas.addEventListener("pointercancel", () => {
+    drawing = false;
+});
+
+// clearing the board
+document.getElementById("clear").addEventListener("click", () => {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+});
+
+
+// -----------------------------------------------------------------------------------------------------------------------
+
 // opening and closing broken window from weird note click
 // glitch effect for broken window when open for too long
 // flicker effect for different note once weird note clicked and window closed
@@ -130,24 +183,3 @@ drag.addEventListener("pointerup", () => {
 drag.addEventListener("pointercancel", () => {
     dragging = false;
 });
-
-
-// -----------------------------------------------------------------------------------------------------------------------
-
-// glitch effect for broken window
-
-// setTimeout(() => {
-//     windowBox.classList.add("glitch");
-// }, 5000);
-
-// closeBtn.addEventListener("click", () => {
-
-//   windowBox.classList.add("hidden");
-
-//   // Change the original notegraph
-//   note.src = "assets/blank-note.png";
-
-//   // Remember that the user visited
-//   sessionStorage.setItem("visitedBrokenPage", "true");
-
-// });
