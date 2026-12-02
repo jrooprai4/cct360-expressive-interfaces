@@ -5,15 +5,17 @@
     background-position: center;
     background-repeat: no-repeat;
 
+    position: relative;
     width: 100%;
     min-height: 100vh;
 }
 
 body {
     margin: 0;
-    font-family: 'Segoe Print', sans-serif;
+    font-family: Calibri, sans-serif;
     color: rgb(25, 25, 25);
 }
+
 
 /* opening of page */
 #welcome-overlay {
@@ -36,22 +38,12 @@ body {
     cursor: pointer;
 }
 
-#clear {
-    font-family:'Segoe Print', sans-serif;
-    background-color: white;
-    border: 2px solid rgb(25, 25, 25);
-    border-radius: 10px;
-}
-
-#clear:hover {
-    background-color: #f0f0f0;
-    cursor: pointer;
-}
 
 /* hidden by default */
 .hidden {
     display: none !important;  /* highest priority */
 }
+
 
 /* whiteboard stuff */
 #whiteboard-container {
@@ -89,24 +81,42 @@ body {
 
 #whiteboard-sticky {
     position: absolute;
-    width: 15%
+    width: 20%
 }
+
+/* button to clear whiteboard */
+#clear {
+    font-family: Calibri, sans-serif;
+    background-color: white;
+    border: 2px solid rgb(25, 25, 25);
+    border-radius: 10px;
+}
+
+#clear:hover {
+    background-color: #f0f0f0;
+    cursor: pointer;
+}
+
 
 /* draggable stickies */
 .drag-sticky {
     position: absolute;
     width: 10%;
-    /* top: 10%;
-    left: 5%; */
 
     cursor: grab;
     touch-action: none;
     user-select: none;
     z-index: 10;
+
+    transition: transform 0.2s ease;
 }
 
 .drag-sticky:active {
     cursor: grabbing;
+}
+
+.drag-sticky:hover {
+    transform: scale(1.05) rotate(-2deg);
 }
 
 .sticky-note {
@@ -146,12 +156,116 @@ body {
 
 #eat-sticky {
     top: 40%;
-    left: 45%;
+    left: 40%;
 }
 
 #bnd-sticky {
     top: 5%;
     left: 50%;
+}
+
+
+/* clickable polaroids */
+.polaroid {
+    position: absolute;
+    width: 10%;
+    cursor: pointer;
+
+    transition: transform 0.2s ease;
+}
+
+.polaroid:hover {
+    transform: scale(1.05) rotate(-2deg);
+}
+
+.polaroid-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+
+    background: #fffdf8;
+
+    padding: 7% 7% 25%;
+    box-sizing: border-box;
+    box-shadow: 2px 3px 8px #0009;
+}
+
+.polaroid-pic {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    display: block;
+}
+
+/* polaroid pin */
+.polaroid-pin {
+    position: absolute;
+    width: 15%;
+    height: auto;
+    top: -7%;
+    left: 50%;
+
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* polaroid overlay */
+.big-polaroid {
+    position: relative;
+    width: 30%;
+    cursor: default;
+
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.polaroid-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    background-color: rgba(0,0,0,0.65);
+
+    cursor: pointer;
+}
+
+/* polaroid description */
+.polaroid-description {
+    position: absolute;
+    left: 10%;
+    bottom: 1%;
+    width: 80%;
+    height: 15%;
+    margin: 0;
+
+    display: block;
+    text-align: center;
+
+    font-size: clamp(8px, 2vw, 16px);
+
+    overflow-wrap: break-word;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+/* positioning of each polaroid */
+#cn-polaroid {
+    top: 15%;
+    left: 20%;
+    rotate: -5deg;
+}
+
+#autoshow-polaroid {
+    top: 67%;
+    left: 28%;
+    rotate: 10deg;
+}
+
+#lake-polaroid {
+    top: 60%;
+    left: 55%;
+    rotate: -8deg;
 }
 
 #weird-note, #doodles {
@@ -160,8 +274,10 @@ body {
     display: block;
 
     cursor: pointer;
+    rotate: -5deg;
 }
 
+/* for the weird note */
 #red-push-pin {
     position: absolute;  /* locks onto closest parent (note-container) */
     width: 15%;
@@ -207,6 +323,7 @@ body {
 .flicker {
     animation: flicker 0.5s infinite;
 }
+
 
 /* floating/broken window */
 .window {

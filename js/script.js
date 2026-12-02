@@ -64,7 +64,7 @@ document.getElementById("clear").addEventListener("click", () => {
 
 // -----------------------------------------------------------------------------------------------------------------------
 
-// draggable sticky notes and stickers
+// draggable sticky notes
 
 const stickies = document.querySelectorAll(".drag-sticky");
 
@@ -107,6 +107,33 @@ stickies.forEach((sticky) => {
     // when pointer is canceled
     sticky.addEventListener("pointercancel", () => {
         stickyDrag = false;
+    });
+});
+
+
+// -----------------------------------------------------------------------------------------------------------------------
+
+// polaroid opening and closing
+
+const polaroids = document.querySelectorAll(".polaroid");
+const overlays = document.querySelectorAll(".polaroid-overlay");
+
+polaroids.forEach((polaroid, index) => {
+
+    const overlay = overlays[index];
+    const bigPolaroid = overlay.querySelector(".big-polaroid");
+
+    // open corresponding overlay
+    polaroid.addEventListener("click", () => {
+        overlay.classList.remove("hidden");
+    });
+
+    // close overlay when clicking outside polaroid
+    overlay.addEventListener("click", (e) => {
+        // if clicked not inside polaroid
+        if (!bigPolaroid.contains(e.target)) {
+            overlay.classList.add("hidden");
+        }
     });
 });
 
