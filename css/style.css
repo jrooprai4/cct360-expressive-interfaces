@@ -100,6 +100,73 @@ body {
     border-top: 2px solid #3b3b3b;
 }
 
+#whiteboard-sticky {
+    position: absolute;
+    width: 15%
+}
+
+/* draggable stickies */
+.drag-sticky {
+    position: absolute;
+    width: 10%;
+    /* top: 10%;
+    left: 5%; */
+
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    z-index: 10;
+}
+
+.drag-sticky:active {
+    cursor: grabbing;
+}
+
+.sticky-note {
+    width: 100%;
+    height: auto;
+    display: block;
+
+    pointer-events: none;
+}
+
+.sticky-pin {
+    position: absolute;
+    width: 15%;
+    height: auto;
+    top: 10%;
+    left: 50%;
+
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* positioning of each sticky */
+#todo-sticky {
+    top: 10%;
+    left: 5%;
+}
+
+#organize-sticky {
+    top: 70%;
+    left: 10%;
+}
+
+#math-sticky {
+    top: 50%;
+    left: 75%;
+}
+
+#eat-sticky {
+    top: 40%;
+    left: 45%;
+}
+
+#bnd-sticky {
+    top: 5%;
+    left: 50%;
+}
+
 #weird-note, #doodles {
     width: 100%;
     height: auto;

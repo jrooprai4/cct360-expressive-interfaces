@@ -64,6 +64,55 @@ document.getElementById("clear").addEventListener("click", () => {
 
 // -----------------------------------------------------------------------------------------------------------------------
 
+// draggable sticky notes and stickers
+
+const stickies = document.querySelectorAll(".drag-sticky");
+
+// drag functionality for all stickies
+stickies.forEach((sticky) => {
+    let stickyDrag = false;
+    let stickyOffsetX = 0;
+    let stickyOffsetY = 0;
+
+    // when pointer is active
+    sticky.addEventListener("pointerdown", (e) => {
+        stickyDrag = true;
+        const rect = sticky.getBoundingClientRect();  // sticky dimensions
+
+        stickyOffsetX = e.clientX - rect.left;
+        stickyOffsetY = e.clientY - rect.top;
+
+        sticky.setPointerCapture(e.pointerId);  // set as capture target
+    });
+
+    // when pointer is moved while active
+    sticky.addEventListener("pointermove", (e) => {
+        // if not moving
+        if (!stickyDrag) return;
+
+        const parent = sticky.parentElement.getBoundingClientRect();  // moving sticky and pin together
+
+        const x = e.clientX - parent.left - stickyOffsetX;
+        const y = e.clientY - parent.top - stickyOffsetY;
+
+        sticky.style.left = (x / parent.width * 100) + "%";
+        sticky.style.top = (y / parent.height * 100) + "%";
+    });
+
+    // when pointer is released
+    sticky.addEventListener("pointerup", () => {
+        stickyDrag = false;
+    });
+
+    // when pointer is canceled
+    sticky.addEventListener("pointercancel", () => {
+        stickyDrag = false;
+    });
+});
+
+
+// -----------------------------------------------------------------------------------------------------------------------
+
 // opening and closing broken window from weird note click
 // glitch effect for broken window when open for too long
 // flicker effect for different note once weird note clicked and window closed
