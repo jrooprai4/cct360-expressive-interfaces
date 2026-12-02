@@ -1,9 +1,9 @@
 // welcome page
 
 const welcomePage = document.getElementById("welcome-overlay");
-const welcomeBtn = document.getElementById("welcome-btn");
+const welcomeSticky = document.getElementById("welcome-sticky")
 
-welcomeBtn.addEventListener("click", () => {
+welcomeSticky.addEventListener("click", () => {
     // hide welcome page
     welcomePage.classList.add("hidden");    
 });
