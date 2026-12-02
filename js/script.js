@@ -1,3 +1,16 @@
+// welcome page
+
+const welcomePage = document.getElementById("welcome-overlay");
+const welcomeBtn = document.getElementById("welcome-btn");
+
+welcomeBtn.addEventListener("click", () => {
+    // hide welcome page
+    welcomePage.classList.add("hidden");    
+});
+
+
+// -----------------------------------------------------------------------------------------------------------------------
+
 // opening and closing broken window from weird note click
 // glitch effect for broken window when open for too long
 // flicker effect for different note once weird note clicked and window closed
